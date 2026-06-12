@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tooling
+.claude/
+
+# local dev logs
+dev.log
+
+# personal interview-prep notes (kept out of the project repo)
+INTERVIEW-NOTES.md
+PLAN.md
+prep-schedule.md
+project-stories.md
