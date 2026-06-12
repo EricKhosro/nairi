@@ -1,8 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────
-// THE VINEYARD — static shell. YOUR GSAP target (Day 1): numeric count-up.
-//   Each .stat-num has a data-value. Tween a { val } object from 0 → data-value
-//   and write Math.round(val) into textContent via onUpdate (ScrollTrigger once).
-// ─────────────────────────────────────────────────────────────────────────
 "use client";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -26,6 +21,8 @@ export default function Vineyard() {
       gsap.utils.toArray(".stat-num").forEach((stat: any) => {
         const target = Number(stat.dataset.value);
         const counter = { val: 0 };
+        // Reset to 0 once JS takes over so the real (SSR) value never flashes.
+        stat.textContent = "0";
         gsap.to(counter, {
           val: target,
           duration: 1.6,
@@ -36,22 +33,31 @@ export default function Vineyard() {
           scrollTrigger: {
             trigger: stat,
             start: "top 85%",
+            once: true,
           },
         });
+      });
+
+      gsap.from(".stats-wrapper", {
+        opacity: 0,
+        scrollTrigger: {
+          trigger: ".stats-wrapper",
+          start: "top 85%",
+          once: true,
+        },
       });
     },
     { scope: ref },
   );
 
   return (
-    <section id="vineyard" className="px-6 py-28 md:px-10 md:py-44">
+    <section id="vineyard" className="px-6 py-28 md:px-10 md:py-44" ref={ref}>
       <div className="mx-auto max-w-7xl">
         <p className="eyebrow mb-12">The Vineyard</p>
-        <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4" ref={ref}>
+        <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4 stats-wrapper">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col gap-2">
               <span className="display flex items-baseline text-5xl text-fg md:text-7xl">
-                {/* static shows the final number; your count-up starts it at 0 */}
                 <span className="stat-num" data-value={s.value}>
                   {s.value}
                 </span>
