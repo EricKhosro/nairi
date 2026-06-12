@@ -4,20 +4,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import dynamic from "next/dynamic";
 
-// ─────────────────────────────────────────────────────────────────────────
-// HERO — static shell. YOUR GSAP goes here (Day 1, Steps 3 & 4).
-//
-// To animate this you'll need to:
-//   1. Add  "use client"  at the very top of this file (GSAP runs in browser).
-//   2. import gsap, ScrollTrigger, useGSAP — register the plugins.
-//   3. Put a ref on the <section> and run useGSAP({ scope: ref }).
-//   4. Targets are already class-hooked for you:
-//        .hero-line   → the headline words (wrapped in overflow-hidden) → rise in
-//        .hero-meta   → eyebrow + tagline + scroll cue → fade/slide in
-//        .hero-copy   → the whole text block → scrub UP + fade on pinned scroll
-//        .hero-visual → the bottle slot → scale/drift on pinned scroll
-// ─────────────────────────────────────────────────────────────────────────
+const Bottle = dynamic(() => import("./Bottle"), { ssr: false });
+
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Hero() {
@@ -63,18 +53,12 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden px-6 md:px-10"
       ref={container}
     >
-      {/* Bottle slot — replaced by the Three.js <Bottle /> on Day 2.
-          For now a gold-tinted placeholder so the layout reads. */}
       <div
-        className="hero-visual pointer-events-none absolute right-[6%] top-1/2 h-[70vmin] w-[30vmin] -translate-y-1/2 rounded-[40%/8%] opacity-90"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(201,162,75,0.0) 0%, rgba(201,162,75,0.35) 45%, rgba(122,31,43,0.55) 100%)",
-          border: "1px solid var(--line)",
-          backdropFilter: "blur(2px)",
-        }}
+        className="hero-visual pointer-events-none absolute right-[6%] top-1/2 h-[70vmin] w-[30vmin] -translate-y-1/2 opacity-90"
         aria-hidden
-      />
+      >
+        <Bottle />
+      </div>
 
       <div className="hero-copy relative mx-auto w-full max-w-7xl">
         <p className="eyebrow hero-meta mb-8">
