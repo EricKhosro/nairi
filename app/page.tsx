@@ -1,6 +1,7 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Heritage from "./components/Heritage";
+import Wine from "./components/Wine";
 import Reserve from "./components/Reserve";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <main>
         <Hero />
         <Heritage />
+        <Wine />
       </main>
       <Reserve />
     </>
