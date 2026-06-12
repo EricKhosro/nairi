@@ -1,47 +1,137 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-const BottleModel = () => {
+function BottleModel() {
   const ref = useRef<THREE.Group>(null!);
-  useFrame((state, delta) => {
-    ref.current.rotation.y += delta * 0.4;
+
+  const labelMap = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 512;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#efe9dc";
+    ctx.fillRect(0, 0, 1024, 512);
+    ctx.fillStyle = "#2a0a10";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "600 170px Georgia, 'Times New Roman', serif";
+    ctx.fillText("NAIRÍ", 512, 220);
+    ctx.letterSpacing = "16px";
+    ctx.font = "400 50px Georgia, serif";
+    ctx.fillText("ARENI NOIR", 512, 350);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
+    return texture;
+  }, []);
+
+  const glass = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#7a1f2b",
+        roughness: 0.3,
+        metalness: 0.1,
+      }),
+    [],
+  );
+
+  const foil = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#c9a24b",
+        metalness: 0.6,
+        roughness: 0.4,
+      }),
+    [],
+  );
+
+  const paper = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: labelMap,
+        roughness: 0.8,
+        side: THREE.DoubleSide,
+      }),
+    [labelMap],
+  );
+
+  const goldTrim = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#c9a24b",
+        metalness: 0.6,
+        roughness: 0.35,
+        side: THREE.DoubleSide,
+      }),
+    [],
+  );
+
+  useFrame((_, delta) => {
+    ref.current.rotation.y += delta * 0.35;
   });
 
   return (
-    <group ref={ref}>
-      <mesh position={[0, 1.9, 0]}>
-        <cylinderGeometry args={[0.2, 0.2, 1, 32]} />
-        <meshStandardMaterial color="#7a1f2b" />
-      </mesh>
-      <mesh position={[0, 1.2, 0]}>
-        <cylinderGeometry args={[0.2, 0.6, 0.4, 32]} />
-        <meshStandardMaterial color="#7a1f2b" />
-      </mesh>
-      <mesh>
-        <cylinderGeometry args={[0.6, 0.6, 2, 32]} />
-        <meshStandardMaterial color="#7a1f2b" />
-      </mesh>
-      <mesh>
-        <cylinderGeometry
-          args={[0.605, 0.605, 1, 32, 1, true, 0, Math.PI / 2]}
-        />
-        <meshStandardMaterial color="white" side={THREE.DoubleSide} />
-      </mesh>
+    <group position={[0, -0.65, 0]}>
+      <group ref={ref}>
+        <mesh material={glass}>
+          <cylinderGeometry args={[0.52, 0.52, 2, 48]} />
+        </mesh>
+        <mesh material={glass} position={[0, 1.21, 0]}>
+          <cylinderGeometry args={[0.17, 0.52, 0.42, 48]} />
+        </mesh>
+        <mesh material={glass} position={[0, 1.845, 0]}>
+          <cylinderGeometry args={[0.16, 0.17, 0.85, 48]} />
+        </mesh>
+        <mesh material={glass} position={[0, 2.27, 0]}>
+          <cylinderGeometry args={[0.19, 0.19, 0.07, 48]} />
+        </mesh>
+        <mesh material={foil} position={[0, 2.05, 0]}>
+          <cylinderGeometry args={[0.185, 0.185, 0.46, 48]} />
+        </mesh>
+
+        <mesh material={paper} position={[0, -0.12, 0]}>
+          <cylinderGeometry
+            args={[0.527, 0.527, 0.82, 48, 1, true, -Math.PI / 2, Math.PI]}
+          />
+        </mesh>
+        <mesh material={goldTrim} position={[0, 0.31, 0]}>
+          <cylinderGeometry
+            args={[0.53, 0.53, 0.02, 48, 1, true, -Math.PI / 2, Math.PI]}
+          />
+        </mesh>
+        <mesh material={goldTrim} position={[0, -0.55, 0]}>
+          <cylinderGeometry
+            args={[0.53, 0.53, 0.02, 48, 1, true, -Math.PI / 2, Math.PI]}
+          />
+        </mesh>
+      </group>
     </group>
   );
-};
+}
 
-const Bottle = () => {
+function Bottle() {
   return (
-    <Canvas camera={{ position: [0, 0.7, 6] }}>
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[2, 3, 2]} intensity={2} />
+    <Canvas
+      camera={{ position: [0, 0, 8.5], fov: 28 }}
+      gl={{ antialias: true, powerPreference: "high-performance" }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener(
+          "webglcontextlost",
+          (e) => e.preventDefault(),
+          false,
+        );
+      }}
+    >
+      <ambientLight intensity={0.45} />
+      <directionalLight position={[4, 5, 3]} intensity={1.4} />
+      <directionalLight position={[-4, 1, 3]} intensity={0.5} />
+      <directionalLight position={[-2, 2, -5]} intensity={2.4} color="#ffe0b0" />
       <BottleModel />
     </Canvas>
   );
-};
+}
 
 export default Bottle;
