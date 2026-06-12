@@ -1,8 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────
-// THE WINE — static shell. YOUR GSAP targets (Day 1 + Day 3):
-//   .svc-grid / .note-card → staggered batch reveal on scroll
-//   (Day 3) the <Bottle /> can rotate to its back label as THIS section scrolls
-// ─────────────────────────────────────────────────────────────────────────
 "use client";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";

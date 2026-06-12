@@ -1,8 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────
-// HERITAGE — static shell. YOUR GSAP target (Day 1): scroll-reveal + parallax.
-//   .reveal      → rises/fades in as the section enters the viewport
-//   .parallax    → drifts slowly on scrub (tie to scroll position)
-// ─────────────────────────────────────────────────────────────────────────
 "use client";
 
 import { useGSAP } from "@gsap/react";

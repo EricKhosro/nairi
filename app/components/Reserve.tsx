@@ -1,5 +1,3 @@
-// RESERVE — footer / CTA. Static; no animation needed (great place for SEO copy).
-
 export default function Reserve() {
   return (
     <footer
