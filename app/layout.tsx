@@ -13,9 +13,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NAIRÍ — Armenian Wine",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://nairi.vercel.app",
+  ),
+  title: {
+    default: "NAIRÍ — Armenian Wine",
+    template: "%s · NAIRÍ",
+  },
   description:
     "NAIRÍ — a high-altitude Areni Noir from Vayots Dzor, Armenia. Six thousand years of winemaking, in a single glass.",
+  keywords: ["Armenian wine", "Areni Noir", "Vayots Dzor", "natural wine"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "NAIRÍ — Armenian Wine",
+    description: "A high-altitude Areni Noir from Vayots Dzor, Armenia.",
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nairi.vercel.app",
+    siteName: "NAIRÍ",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
