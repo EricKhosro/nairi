@@ -74,7 +74,7 @@ function BottleModel() {
   });
 
   return (
-    <group position={[0, -0.65, 0]}>
+    <group position={[0, -0.27, 0]} scale={0.85}>
       <group ref={ref}>
         <mesh material={glass}>
           <cylinderGeometry args={[0.52, 0.52, 2, 48]} />
