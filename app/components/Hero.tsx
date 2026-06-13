@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
 
@@ -12,6 +12,16 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Hero() {
   const container = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Lay the bottle on its side on narrow (phone) screens.
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useGSAP(
     () => {
@@ -54,13 +64,13 @@ export default function Hero() {
       ref={container}
     >
       <div
-        className="hero-visual pointer-events-none absolute right-[6%] top-1/2 h-[70vmin] w-[30vmin] -translate-y-1/2 opacity-90"
+        className="hero-visual pointer-events-none absolute inset-x-0 top-[22%] h-[42vmin] w-full -translate-y-1/2 opacity-90 md:inset-x-auto md:right-[6%] md:top-1/2 md:h-[70vmin] md:w-[30vmin]"
         aria-hidden
       >
-        <Bottle />
+        <Bottle horizontal={isMobile} />
       </div>
 
-      <div className="hero-copy relative mx-auto w-full max-w-7xl">
+      <div className="hero-copy relative z-10 mx-auto w-full max-w-7xl">
         <p className="eyebrow hero-meta mb-8">
           Areni Noir · Vayots Dzor, Armenia
         </p>

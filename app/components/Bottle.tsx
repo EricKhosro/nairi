@@ -4,7 +4,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-function BottleModel() {
+function BottleModel({ horizontal }: { horizontal: boolean }) {
   const ref = useRef<THREE.Group>(null!);
 
   const labelMap = useMemo(() => {
@@ -74,45 +74,50 @@ function BottleModel() {
   });
 
   return (
-    <group position={[0, -0.27, 0]} scale={0.85}>
-      <group ref={ref}>
-        <mesh material={glass}>
-          <cylinderGeometry args={[0.52, 0.52, 2, 48]} />
-        </mesh>
-        <mesh material={glass} position={[0, 1.21, 0]}>
-          <cylinderGeometry args={[0.17, 0.52, 0.42, 48]} />
-        </mesh>
-        <mesh material={glass} position={[0, 1.845, 0]}>
-          <cylinderGeometry args={[0.16, 0.17, 0.85, 48]} />
-        </mesh>
-        <mesh material={glass} position={[0, 2.27, 0]}>
-          <cylinderGeometry args={[0.19, 0.19, 0.07, 48]} />
-        </mesh>
-        <mesh material={foil} position={[0, 2.05, 0]}>
-          <cylinderGeometry args={[0.185, 0.185, 0.46, 48]} />
-        </mesh>
+    <group rotation={[0, 0, horizontal ? -Math.PI / 2 : 0]}>
+      <group
+        position={[0, horizontal ? -0.8 : -0.27, 0]}
+        scale={horizontal ? 1.25 : 0.85}
+      >
+        <group ref={ref}>
+          <mesh material={glass}>
+            <cylinderGeometry args={[0.52, 0.52, 2, 48]} />
+          </mesh>
+          <mesh material={glass} position={[0, 1.21, 0]}>
+            <cylinderGeometry args={[0.17, 0.52, 0.42, 48]} />
+          </mesh>
+          <mesh material={glass} position={[0, 1.845, 0]}>
+            <cylinderGeometry args={[0.16, 0.17, 0.85, 48]} />
+          </mesh>
+          <mesh material={glass} position={[0, 2.27, 0]}>
+            <cylinderGeometry args={[0.19, 0.19, 0.07, 48]} />
+          </mesh>
+          <mesh material={foil} position={[0, 2.05, 0]}>
+            <cylinderGeometry args={[0.185, 0.185, 0.46, 48]} />
+          </mesh>
 
-        <mesh material={paper} position={[0, -0.12, 0]}>
-          <cylinderGeometry
-            args={[0.527, 0.527, 0.82, 48, 1, true, -Math.PI / 2, Math.PI]}
-          />
-        </mesh>
-        <mesh material={goldTrim} position={[0, 0.31, 0]}>
-          <cylinderGeometry
-            args={[0.53, 0.53, 0.02, 48, 1, true, -Math.PI / 2, Math.PI]}
-          />
-        </mesh>
-        <mesh material={goldTrim} position={[0, -0.55, 0]}>
-          <cylinderGeometry
-            args={[0.53, 0.53, 0.02, 48, 1, true, -Math.PI / 2, Math.PI]}
-          />
-        </mesh>
+          <mesh material={paper} position={[0, -0.12, 0]}>
+            <cylinderGeometry
+              args={[0.527, 0.527, 0.82, 48, 1, true, -Math.PI / 2, Math.PI]}
+            />
+          </mesh>
+          <mesh material={goldTrim} position={[0, 0.31, 0]}>
+            <cylinderGeometry
+              args={[0.53, 0.53, 0.02, 48, 1, true, -Math.PI / 2, Math.PI]}
+            />
+          </mesh>
+          <mesh material={goldTrim} position={[0, -0.55, 0]}>
+            <cylinderGeometry
+              args={[0.53, 0.53, 0.02, 48, 1, true, -Math.PI / 2, Math.PI]}
+            />
+          </mesh>
+        </group>
       </group>
     </group>
   );
 }
 
-function Bottle() {
+function Bottle({ horizontal = false }: { horizontal?: boolean }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 8.5], fov: 28 }}
@@ -129,7 +134,7 @@ function Bottle() {
       <directionalLight position={[4, 5, 3]} intensity={1.4} />
       <directionalLight position={[-4, 1, 3]} intensity={0.5} />
       <directionalLight position={[-2, 2, -5]} intensity={2.4} color="#ffe0b0" />
-      <BottleModel />
+      <BottleModel horizontal={horizontal} />
     </Canvas>
   );
 }
