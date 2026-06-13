@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,9 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://nairi.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "NAIRÍ — Armenian Wine",
     template: "%s · NAIRÍ",
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NAIRÍ — Armenian Wine",
     description: "A high-altitude Areni Noir from Vayots Dzor, Armenia.",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nairi.vercel.app",
+    url: SITE_URL,
     siteName: "NAIRÍ",
     locale: "en_US",
     type: "website",

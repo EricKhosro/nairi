@@ -4,13 +4,14 @@ import Heritage from "./components/Heritage";
 import Wine from "./components/Wine";
 import Vineyard from "./components/Vineyard";
 import Reserve from "./components/Reserve";
+import { SITE_URL } from "./lib/site";
 
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: "NAIRÍ — Areni Noir 2021",
-    image: "https://nairi.vercel.app/opengraph-image",
+    image: `${SITE_URL}/opengraph-image`,
     description:
       "A high-altitude Areni Noir from Vayots Dzor, Armenia. Six thousand years of winemaking, in a single glass.",
     brand: { "@type": "Brand", name: "NAIRÍ" },
